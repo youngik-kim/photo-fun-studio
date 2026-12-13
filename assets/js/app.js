@@ -22,7 +22,7 @@ const STYLES = {
   pencil: {
     id: 'pencil', cat: 'sketch', emoji: '✏️', name: '연필 스케치', desc: '부드러운 연필 데생',
     caption: '연필 스케치 — 종이에 연필로 슥슥 그린 느낌',
-    defaults: { strength: 100, line: 55, contrast: 78 },
+    defaults: { strength: 100, line: 48, contrast: 92 },
     controls: [
       { key: 'strength', label: '강도', min: 0, max: 100 },
       { key: 'line', label: '선 굵기', min: 0, max: 100 },
