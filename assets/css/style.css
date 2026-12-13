@@ -235,9 +235,9 @@ a { color: inherit; }
 .canvas-stack canvas { display: block; width: 100%; height: 100%; }
 #canvasOriginal { position: absolute; inset: 0; }
 .result-clip { position: absolute; inset: 0; }
-#canvasResult { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+#canvasResult { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split, 50%)); }
 .canvas-stack.no-compare #canvasResult { clip-path: none; }
-.canvas-stack.show-original #canvasResult { clip-path: inset(0 100% 0 0); }
+.canvas-stack.show-original #canvasResult { clip-path: inset(0 0 0 100%); }
 .canvas-stack.no-compare.show-original #canvasResult { display: none; }
 .canvas-stack.no-compare .divider,
 .canvas-stack.show-original .divider { display: none; }
