@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHOTO FUN STUDIO — 사진 한 장으로 노는 브라우저 스튜디오</title>
+<meta name="description" content="사진을 올리면 흑백 스케치·애니메이션 톤·만화 컷·매거진 표지·폴라로이드로 바로 변환해 PNG로 저장합니다. 모든 처리는 내 브라우저 안에서만, 서버 전송 없이.">
+<meta name="theme-color" content="#f3f1ec">
+<meta property="og:title" content="PHOTO FUN STUDIO">
+<meta property="og:description" content="AI 토큰 0, 서버 전송 0 — 브라우저에서만 돌아가는 사진 변환 스튜디오">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8452c'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23fffdf9'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2317150f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="./" aria-label="PHOTO FUN STUDIO 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">PHOTO FUN <em>STUDIO</em></span>
+    </a>
+    <p class="brand-sub">사진 한 장, 브라우저에서 바로 노는 스튜디오</p>
+    <div class="privacy-pill" title="사진은 브라우저 밖으로 나가지 않습니다">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"><path d="M12 2 4 5.5v6.2c0 4.6 3.2 8.8 8 10.3 4.8-1.5 8-5.7 8-10.3V5.5L12 2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.4 2.4 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      서버 전송 0 · AI 토큰 0
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- 1. 사진 올리기 -->
+  <section class="card upload-card" aria-labelledby="uploadTitle">
+    <div class="card-head">
+      <h2 id="uploadTitle"><span class="step">1</span> 사진 올리기</h2>
+      <span class="card-note">끌어다 놓기 · 붙여넣기(Ctrl+V)</span>
+    </div>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <span class="dz-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34"><rect x="5" y="9" width="38" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16.5" cy="19" r="3.6" fill="currentColor"/><path d="m8 34 9.5-10 7 7 6-5.5L41 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="dz-main">사진을 끌어다 놓거나 눌러서 선택</span>
+      <span class="dz-sub">JPG · PNG · WEBP · HEIC(브라우저 지원 시) · 휴대폰 카메라/앨범</span>
+    </label>
+    <div class="samples">
+      <span class="samples-label">샘플로 먼저 해보기</span>
+      <div class="sample-row">
+        <button type="button" class="sample" data-sample="assets/samples/sample-portrait.jpg">
+          <img src="assets/samples/sample-portrait.jpg" alt="인물 샘플 사진" loading="lazy">
+          <span>인물</span>
+        </button>
+        <button type="button" class="sample" data-sample="assets/samples/sample-hoop.jpg">
+          <img src="assets/samples/sample-hoop.jpg" alt="농구 샘플 사진" loading="lazy">
+          <span>농구</span>
+        </button>
+      </div>
+    </div>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.2 8.8 8 10.3 4.8-1.5 8-5.7 8-10.3V5.5L12 2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor"/></svg>
+      <span>올린 사진은 <strong>내 브라우저 안에서만</strong> 처리되고, 서버나 GitHub로 전송·저장되지 않습니다.</span>
+    </p>
+  </section>
+
+  <!-- 미리보기 -->
+  <section class="stage" id="stage" aria-labelledby="stageTitle">
+    <h2 class="sr-only" id="stageTitle">결과 미리보기</h2>
+    <div class="stage-bar">
+      <div class="file-info">
+        <span class="file-name" id="fileName">아직 사진이 없어요</span>
+        <span class="file-meta" id="fileMeta"></span>
+      </div>
+      <div class="stage-tools">
+        <button type="button" class="chip is-on" id="compareBtn" aria-pressed="true">분할 비교</button>
+        <button type="button" class="chip" id="holdBtn">원본 보기</button>
+        <button type="button" class="btn-ghost sm" id="saveBtnTop">PNG 저장</button>
+      </div>
+    </div>
+
+    <div class="canvas-frame" id="canvasFrame">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-art" aria-hidden="true">
+          <span class="ea ea1"></span><span class="ea ea2"></span><span class="ea ea3"></span>
+        </div>
+        <p class="empty-title">사진을 올리면 여기서 바로 변신해요</p>
+        <p class="empty-sub">흑백 스케치 · 애니메이션 톤 · 만화 컷 · 폴라로이드까지<br>9가지 스타일을 눌러서 비교해 보세요.</p>
+      </div>
+      <div class="canvas-stack" id="canvasStack" hidden>
+        <canvas id="canvasOriginal" aria-label="원본 사진"></canvas>
+        <div class="result-clip" id="resultClip">
+          <canvas id="canvasResult" aria-label="변환된 사진"></canvas>
+        </div>
+        <div class="divider" id="divider" role="slider" aria-label="원본·변환 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <span class="divider-knob" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="tag tag-left" id="tagOriginal">원본</span>
+        <span class="tag tag-right" id="tagResult">변환</span>
+        <div class="busy" id="busy" hidden><span class="spinner" aria-hidden="true"></span><span>변환 중…</span></div>
+      </div>
+    </div>
+
+    <div class="stage-foot">
+      <span class="stage-caption" id="styleCaption">왼쪽에서 스타일을 고르면 바로 변환됩니다.</span>
+      <span class="dims" id="outDims"></span>
+    </div>
+  </section>
+
+  <!-- 2. 스타일 & 조절 -->
+  <aside class="card editor" id="editor" hidden aria-labelledby="editorTitle">
+    <div class="card-head">
+      <h2 id="editorTitle"><span class="step">2</span> 스타일 &amp; 조절</h2>
+      <span class="card-note" id="styleCount"></span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="변환 카테고리">
+      <button type="button" class="tab is-active" data-cat="sketch" role="tab" aria-selected="true">흑백 스케치</button>
+      <button type="button" class="tab" data-cat="anime" role="tab" aria-selected="false">애니 톤</button>
+      <button type="button" class="tab" data-cat="fun" role="tab" aria-selected="false">합성·프레임</button>
+    </div>
+
+    <div class="styles" id="styleGrid" role="radiogroup" aria-label="스타일"></div>
+    <div class="controls" id="controls"></div>
+    <div class="texts" id="texts"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="saveBtn">PNG로 저장</button>
+      <button type="button" class="btn-ghost" id="resetBtn">설정 초기화</button>
+    </div>
+    <p class="hint">원본 비율 유지 · 최대 4096px · 사진만 깔끔하게 PNG로</p>
+  </aside>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="how">
+      <h3>어떻게 동작하나요?</h3>
+      <ul>
+        <li><strong>100% 브라우저</strong> — HTML5 Canvas 픽셀 연산으로만 변환합니다.</li>
+        <li><strong>전송·저장 없음</strong> — 사진은 기기 밖으로 나가지 않고, 새로고침하면 사라집니다.</li>
+        <li><strong>AI 토큰 0</strong> — 외부 AI API를 쓰지 않아 요금도, 대기열도 없습니다.</li>
+      </ul>
+    </div>
+    <p class="foot-note">PHOTO FUN STUDIO · 만든 사람 김영익 · <a href="https://github.com/youngik-kim/photo-fun-studio" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
