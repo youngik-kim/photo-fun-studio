@@ -682,7 +682,7 @@ input[type="text"]:focus, textarea:focus, .select:focus { border-color: var(--ac
   .icon-btn { width: 30px; height: 30px; font-size: 14px; }
   .btn-soft, .btn-primary { padding: 8px 11px; font-size: 12px; }
 
-  .stage-wrap { grid-template-rows: 40px minmax(0, 1fr) auto; }
+  .stage-wrap { grid-template-rows: 40px minmax(0, 1fr) auto; padding-bottom: var(--sheet, 0px); transition: padding-bottom .2s ease; }
   .stage-bar { padding: 0 10px; gap: 6px; }
   .file-name { max-width: 30vw; font-size: 11.5px; }
   .file-meta { display: none; }
@@ -707,7 +707,7 @@ input[type="text"]:focus, textarea:focus, .select:focus { border-color: var(--ac
     position: fixed; left: 0; right: 0;
     bottom: calc(58px + env(safe-area-inset-bottom));
     z-index: 60;
-    max-height: 54dvh;
+    max-height: 45dvh;
     padding: 0 14px calc(20px + env(safe-area-inset-bottom));
     border-left: 0;
     border-top: 1px solid var(--line-2);
