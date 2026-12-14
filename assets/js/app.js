@@ -733,10 +733,19 @@ function currentAspect() {
   return (tw * c.w) / (th * c.h);
 }
 
+function updateSheet() {
+  const mobile = window.matchMedia('(max-width: 900px)').matches;
+  const panel = $('#panel');
+  const open = panel && panel.classList.contains('is-open');
+  const h = mobile && open ? Math.min(panel.getBoundingClientRect().height || 0, window.innerHeight * 0.45) : 0;
+  document.documentElement.style.setProperty('--sheet', `${Math.round(h)}px`);
+}
+
 function layoutStage() {
   const holder = $('#holder');
   const stage = $('#stage');
   if (!holder || !stage) return;
+  updateSheet();
   const ar = currentAspect();
   const availW = Math.max(120, stage.clientWidth - 36);
   const availH = Math.max(120, stage.clientHeight - 36);
@@ -1632,7 +1641,11 @@ function setTool(id) {
     text: '텍스트', sticker: '스티커', ai: 'AI 인물 누끼', collage: '콜라주 · 인생네컷',
   };
   $('#panelTitle').textContent = titles[id] || '';
-  if (window.matchMedia('(max-width: 900px)').matches) $('#panel').classList.add('is-open');
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    $('#panel').classList.add('is-open');
+    requestAnimationFrame(() => { updateSheet(); layoutStage(); });
+    setTimeout(() => { updateSheet(); layoutStage(); }, 280);
+  }
 
   if (id === 'transform') startCropping();
   else if (state.cropping) stopCropping(false);
@@ -1806,7 +1819,12 @@ function bindEvents() {
 
   // 도구
   $$('.tool').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
-  $('#panelClose').addEventListener('click', () => $('#panel').classList.remove('is-open'));
+  $('#panelClose').addEventListener('click', () => {
+    $('#panel').classList.remove('is-open');
+    updateSheet();
+    layoutStage();
+    setTimeout(() => { updateSheet(); layoutStage(); }, 280);
+  });
 
   // 저장 · 히스토리
   $('#saveBtn').addEventListener('click', savePNG);
