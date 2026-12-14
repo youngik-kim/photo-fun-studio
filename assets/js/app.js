@@ -694,6 +694,9 @@ function paint(main, orig) {
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.drawImage(src, 0, 0);
   }
+  // 누끼 모드에서는 결과가 투명하므로 밑의 원본이 비치지 않게 가린다
+  const alpha = state.mode === 'single' && state.ai.mode === 'cutout';
+  $('#holder').classList.toggle('alpha-mode', alpha);
 }
 
 function updateOutDims() {
